@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Fashion Stylist</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^0.14.0"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Virtual Fashion Stylist</h1>
+      <p>Upload your photo, describe an outfit, and see the magic happen!</p>
+    </header>
+
+    <div class="content">
+      <div class="input-section">
+        <div class="input-container">
+          <h2>1. Upload Your Photo</h2>
+          <label for="photo-upload" class="file-label">Choose Photo</label>
+          <input type="file" id="photo-upload" accept="image/*">
+          <div class="image-preview-container">
+            <img id="photo-preview" src="" alt="Your uploaded photo" class="preview-image hidden">
+          </div>
+        </div>
+
+        <div class="input-container">
+          <h2>2. Describe Your Outfit</h2>
+          <textarea id="prompt-input" placeholder="e.g., 'Add a blue denim jacket and white sneakers' or 'Style me in a traditional red saree with gold embroidery'"></textarea>
+          
+          <div class="studio-mode-container">
+            <label for="studio-mode-toggle" class="toggle-label">Studio Mode</label>
+            <div class="toggle-switch">
+                <input type="checkbox" id="studio-mode-toggle">
+                <span class="slider"></span>
+            </div>
+            <p class="studio-mode-description">Removes the background for a clean look.</p>
+          </div>
+
+          <div class="preset-styles">
+            <h3 class="preset-title">Or try a preset style:</h3>
+            <div id="preset-buttons">
+                <button class="preset-button" data-prompt="Style me in a classic white t-shirt, comfortable blue jeans, and white sneakers.">Casual</button>
+                <button class="preset-button" data-prompt="Dress me in a sharp, well-fitted black business suit with a crisp white shirt and a silk tie.">Formal</button>
+                <button class="preset-button" data-prompt="Give me a bohemian look with a flowy floral maxi dress, a fringed suede vest, and ankle boots.">Bohemian</button>
+                <button class="preset-button" data-prompt="Outfit me in a stylish athleisure look with a modern black hoodie, matching joggers, and trendy athletic shoes.">Athleisure</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="style-button" aria-label="Apply style to the uploaded photo">Style Me ✨</button>
+      
+      <div id="loading-spinner" class="hidden" role="status" aria-live="polite">
+        <div class="spinner"></div>
+        <p>Styling your photo... This may take a moment.</p>
+      </div>
+      
+      <div id="error-message" class="hidden" role="alert"></div>
+
+      <div id="output-section" class="hidden">
+        <div class="image-container">
+          <h3>Original Photo</h3>
+          <img id="original-image" src="" alt="Original user photo.">
+        </div>
+        <div class="image-container">
+          <h3>Styled Photo</h3>
+          <img id="styled-image" src="" alt="Photo with the new outfit applied.">
+          <a id="download-link" class="download-button" href="#" download="styled-photo.png">Download Styled Photo</a>
+          <div id="color-variants-section" class="hidden">
+            <h4>Color Variations</h4>
+            <div id="color-variants-container">
+              <!-- Variant images will be injected here -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="recommendations-section" class="hidden">
+        <h2>Style Recommendations</h2>
+        <div id="recommendations-container">
+          <!-- Recommended styles will be injected here -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="index.tsx"></script>
+</body>
+</html>
